@@ -7,8 +7,164 @@
 @source not '../../target';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-brand: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+
+    --color-nf-bg: #04050a;
+    --color-nf-s1: #0f1620;
+    --color-nf-s2: #17202b;
+    --color-nf-s2-hover: #1d2835;
+    --color-nf-s3: #212c38;
+    --color-nf-ink: #eef4f6;
+    --color-nf-ink2: #b4c3ca;
+    --color-nf-ink3: #7f939c;
+    --color-nf-accent: #00e5c8;
+    --color-nf-accent-lip: #00a892;
+    --color-nf-lime: #aaff00;
+    --color-nf-warn: #ffb347;
+}
+
+:root {
+    color-scheme: dark;
+    --nf-bg: #04050a;
+    --nf-s1: #0f1620;
+    --nf-s2: #17202b;
+    --nf-s2-hover: #1d2835;
+    --nf-s3: #212c38;
+    --nf-hair: rgba(255, 255, 255, 0.08);
+    --nf-ink: #eef4f6;
+    --nf-ink2: #b4c3ca;
+    --nf-ink3: #7f939c;
+    --nf-accent: #00e5c8;
+    --nf-accent-soft: rgba(0, 229, 200, 0.14);
+    --nf-accent-lip: #00a892;
+    --nf-on-accent: #04050a;
+    --nf-on-tint: rgba(0, 229, 200, 0.12);
+    --nf-success: #aaff00;
+    --nf-warn: #ffb347;
+    --nf-miss: #ff6b6b;
+    --nf-r-pill: 999px;
+    --nf-r-card: 22px;
+    --nf-r-row: 16px;
+    --nf-r-chip: 10px;
+    --nf-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html,
+body {
+    background-color: var(--nf-bg);
+    color: var(--nf-ink);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+}
+
+.nf-bg-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 71px,
+            rgba(0, 229, 200, 0.06) 71px,
+            rgba(0, 229, 200, 0.06) 72px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 47px,
+            rgba(26, 46, 61, 0.42) 47px,
+            rgba(26, 46, 61, 0.42) 48px
+        );
+    -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #eef4f6 18%, transparent 78%);
+    mask-image: radial-gradient(120% 80% at 50% 0%, #eef4f6 18%, transparent 78%);
+}
+
+.nf-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 229, 200, 0.28) transparent;
+}
+.nf-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.nf-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.nf-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 200, 0.26);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+.nf-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 229, 200, 0.5);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+input[type='range'].nf-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 22px;
+    cursor: pointer;
+}
+input[type='range'].nf-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #1a2e3d;
+}
+input[type='range'].nf-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--nf-accent);
+    border: 2px solid #04050a;
+    margin-top: -5px;
+    transition:
+        transform 120ms var(--nf-ease),
+        box-shadow 120ms var(--nf-ease);
+}
+input[type='range'].nf-range:hover::-webkit-slider-thumb,
+input[type='range'].nf-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(0, 229, 200, 0.22);
+    transform: scale(1.08);
+}
+input[type='range'].nf-range::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #1a2e3d;
+}
+input[type='range'].nf-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--nf-accent);
+    border: 2px solid #04050a;
+}
+
+@keyframes nf-logo-pulse {
+    0%,
+    100% {
+        opacity: 0.82;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+.nf-logo-note {
+    animation: nf-logo-pulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 5px #aaff00);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nf-logo-note {
+        animation: none;
+        opacity: 1;
+    }
 }
