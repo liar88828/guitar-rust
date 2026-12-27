@@ -392,6 +392,39 @@ export function InspectorPanel({
                             </div>
                         )}
 
+                        {shouldShow('Handedness right hand left hand', ['guitarHandedness']) && (
+                            <div
+                                role="radiogroup"
+                                aria-label="Handedness"
+                                className="grid grid-cols-2 gap-1 rounded-2xl bg-[#17202b] p-1"
+                            >
+                                {(
+                                    [
+                                        { id: 'right', label: 'Right hand' },
+                                        { id: 'left', label: 'Left hand' },
+                                    ] as const
+                                ).map((opt) => {
+                                    const active = config.guitarHandedness === opt.id;
+                                    return (
+                                        <button
+                                            key={opt.id}
+                                            type="button"
+                                            role="radio"
+                                            aria-checked={active}
+                                            onClick={() => onUpdate({ guitarHandedness: opt.id })}
+                                            className={`h-9 rounded-xl text-sm font-bold transition-all ${
+                                                active
+                                                    ? 'bg-[#212c38] text-[#eef4f6] shadow-[inset_0_0_0_2px_#00e5c8]'
+                                                    : 'text-[#7f939c] hover:text-[#b4c3ca]'
+                                            }`}
+                                        >
+                                            {opt.label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+
                         {shouldShow('Finish material', ['bodyMaterial']) && (
                             <section className="flex flex-col gap-2">
                                 <div className="text-sm font-bold text-[#b4c3ca]">Finish</div>

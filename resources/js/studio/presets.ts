@@ -152,6 +152,7 @@ export const POSE_PRESETS = {
 export const DEFAULT_CONFIG: StudioConfig = {
     presetId: 'default',
     guitarBody: 'superstrat',
+    guitarHandedness: 'right',
     bodyColor: '#1a273b',
     bodyMaterial: 'lacquer',
     fretboardColor: '#1a1513',

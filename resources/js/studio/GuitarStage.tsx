@@ -925,6 +925,7 @@ export const GuitarStage = forwardRef<GuitarStageHandle, GuitarStageProps>(funct
                 motionY = tSec * 0.48;
             }
             guitarGroup.position.set(0, 0.25 + floatY, 0);
+            guitarGroup.scale.set(cfg.guitarHandedness === 'left' ? -1 : 1, 1, 1);
             guitarGroup.rotation.set(
                 cfg.guitarTilt * deg + motionX,
                 cfg.guitarTurn * deg + motionY,

@@ -6,6 +6,8 @@ export type LookCategory = 'all' | 'neon' | 'realistic' | 'dark';
 
 export type GuitarBodyType = 'superstrat' | 'dreadnought' | 'neural';
 
+export type GuitarHandedness = 'right' | 'left';
+
 export type GuitarMaterial = 'lacquer' | 'wood' | 'matte' | 'chrome' | 'gold' | 'holo';
 
 export type ToneId = 'metal' | 'clean' | 'crunch' | 'acoustic' | 'lead';
@@ -92,6 +94,7 @@ export interface Song {
 export interface StudioConfig {
     presetId: string;
     guitarBody: GuitarBodyType;
+    guitarHandedness: GuitarHandedness;
     bodyColor: string;
     bodyMaterial: GuitarMaterial;
     fretboardColor: string;
